@@ -1,336 +1,187 @@
+const header = document.querySelector('header');
+const nav = document.querySelector('#navigation');
+const menuButton = document.querySelector('#menu');
+const themeButton = document.querySelector('#theme-toggle');
+const themes = document.querySelector('#themes');
+const desktop = matchMedia('(min-width: 951px)');
 
-// EmailJS ye mail ke liye hain
-const EMAILJS_SERVICE_ID = "service_6gty4mh";
-const EMAILJS_TEMPLATE_ID = "template_w2zxhso";
-const EMAILJS_PUBLIC_KEY = "OxTieu6YeN5bnNu06";
-
-
-if (window.emailjs) {
-  emailjs.init({
-    publicKey: EMAILJS_PUBLIC_KEY
-  });
+function closeMenus() {
+  menuButton.setAttribute('aria-expanded', 'false');
+  nav.classList.remove('open');
+  themes.hidden = true;
+  themeButton.setAttribute('aria-expanded', 'false');
 }
 
-window.addEventListener('load', () => {
-  const fill = document.getElementById('load-fill');
-  gsap.to(fill, { width: '100%', duration: 1.1, ease: 'power2.inOut' });
-  setTimeout(() => {
-    const loader = document.getElementById('loader');
-    loader.style.opacity = '0';
-    loader.style.visibility = 'hidden';
-    setTimeout(() => loader.remove(), 700);
-    startPageAnimations();
-  }, 1200);
-});
-
-
-
-const STORAGE_KEY = 'portfolio-theme';
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const themeIcon = document.getElementById('theme-toggle-icon');
-const themeMenu = document.getElementById('theme-menu');
-const themeOptions = [...document.querySelectorAll('[data-theme-option]')];
-const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-function getThemePreference() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return ['light', 'dark', 'system'].includes(saved) ? saved : 'system';
-}
-
-function getResolvedTheme(theme) {
-  if (theme === 'light') return 'light';
-  if (theme === 'dark') return 'dark';
-  return systemThemeQuery.matches ? 'dark' : 'light';
-}
-
-function setThemeIcon(theme) {
-  const resolved = getResolvedTheme(theme);
-  const isDark = resolved === 'dark';
-  const icons = {
-    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>',
-    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M20 15.5A7.5 7.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"></path></svg>',
-    system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>'
-  };
-
-  if (themeIcon) {
-    themeIcon.innerHTML = icons[theme] || icons.system;
-  }
-
-  const nextTitle = theme === 'light' ? 'Switch to light theme' : theme === 'dark' ? 'Switch to dark theme' : 'Switch to system theme';
-  if (themeToggleBtn) {
-    themeToggleBtn.setAttribute('aria-label', nextTitle);
-    themeToggleBtn.setAttribute('title', nextTitle);
-    themeToggleBtn.classList.toggle('ring-2', isDark);
-    themeToggleBtn.classList.toggle('ring-orange/50', isDark);
-  }
-}
-
-function applyTheme(theme) {
-  const resolved = getResolvedTheme(theme);
-  const isDark = resolved === 'dark';
-  document.documentElement.classList.toggle('dark', isDark);
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem(STORAGE_KEY, theme);
-
-  themeOptions.forEach((option) => {
-    const isActive = option.dataset.themeOption === theme;
-    option.classList.toggle('active', isActive);
-    option.setAttribute('aria-pressed', String(isActive));
-  });
-
-  setThemeIcon(theme);
-}
-
-function toggleThemeMenu(forceOpen) {
-  if (!themeMenu || !themeToggleBtn) return;
-  const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : themeMenu.classList.contains('hidden');
-  themeMenu.classList.toggle('hidden', !shouldOpen);
-  themeToggleBtn.setAttribute('aria-expanded', String(shouldOpen));
-}
-
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    toggleThemeMenu();
-  });
-}
-
-themeOptions.forEach((option) => {
-  option.addEventListener('click', () => {
-    const selectedTheme = option.dataset.themeOption;
-    applyTheme(selectedTheme);
-    toggleThemeMenu(false);
-  });
-});
-
-document.addEventListener('click', (event) => {
-  if (!themeMenu || !themeToggleBtn) return;
-  if (!themeMenu.contains(event.target) && !themeToggleBtn.contains(event.target)) {
-    toggleThemeMenu(false);
+menuButton.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  closeMenus();
+  if (open) {
+    menuButton.setAttribute('aria-expanded', 'true');
+    nav.classList.add('open');
+    nav.querySelector('a').focus();
   }
 });
-
-systemThemeQuery.addEventListener('change', () => {
-  const storedTheme = getThemePreference();
-  if (storedTheme === 'system') {
-    applyTheme('system');
+themeButton.addEventListener('click', () => {
+  const open = themes.hidden;
+  closeMenus();
+  if (open) {
+    themes.hidden = false;
+    themeButton.setAttribute('aria-expanded', 'true');
+    themes.querySelector('[aria-pressed=true]').focus();
   }
 });
-
-applyTheme(getThemePreference());
-
-const navbar = document.getElementById('navbar');
-const backTop = document.getElementById('back-to-top');
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  if (scrolled > 30) {
-    navbar.classList.add('glass');
-  } else {
-    navbar.classList.remove('glass');
-  }
-  backTop.classList.toggle('show', scrolled > 500);
+desktop.addEventListener('change', closeMenus);
+document.addEventListener('click', event => {
+  if (!event.target.closest('#menu, #theme-toggle, #themes')) closeMenus();
 });
-backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+document.addEventListener('focusin', event => {
+  if (!event.target.closest("#navigation, #menu, #themes, #theme-toggle")) closeMenus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (!themes.hidden) themeButton.focus();
+  if (nav.classList.contains('open')) menuButton.focus();
+  closeMenus();
+});
 
-
-const toggle = document.getElementById('mobile-toggle');
-const menu = document.getElementById('mobile-menu');
-toggle.addEventListener('click', ()=> menu.classList.toggle('hidden'));
-menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.add('hidden')));
-
-
-const roles = ["Frontend Developer", "Full Stack Developer", "Electronics & Communication Engineer"];
-const typingEl = document.getElementById('typing');
-let ri=0, ci=0, deleting=false;
-function typeLoop(){
-  const word = roles[ri];
-  if(!deleting){
-    typingEl.textContent = word.slice(0, ++ci);
-    if(ci === word.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
-  } else {
-    typingEl.textContent = word.slice(0, --ci);
-    if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+function syncThemeControls() {
+  const theme = document.documentElement.dataset.theme;
+  themeButton.setAttribute('aria-label', `Change theme (current: ${theme})`);
+  for (const option of themes.children) {
+    const selected = option.dataset.theme === theme;
+    option.setAttribute('aria-pressed', String(selected));
+    if (selected) themeButton.replaceChildren(option.querySelector('svg').cloneNode(true));
   }
-  setTimeout(typeLoop, deleting ? 40 : 75);
 }
-typeLoop();
+themes.addEventListener('click', event => {
+  const option = event.target.closest('button');
+  if (!option) return;
+  applyTheme(option.dataset.theme);
+  try { localStorage.setItem(themeKey, option.dataset.theme); } catch { /* Use this tab only. */ }
+  syncThemeControls();
+  closeMenus();
+  themeButton.focus();
+});
+systemDark.addEventListener('change', () => {
+  if (document.documentElement.dataset.theme === 'system') applyTheme('system');
+});
+syncThemeControls();
 
-
-gsap.registerPlugin(ScrollTrigger);
-function startPageAnimations(){
-  gsap.utils.toArray('.reveal').forEach((el, i)=>{
-    const anim = el.getAttribute('data-anim') || 'up';
-    let fromVars = { opacity: 0, y: 30 };
-    if(anim === 'scale') fromVars = { opacity: 0, scale: 0.92, y: 20 };
-    gsap.fromTo(el, fromVars, {
-      opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%' }
-    });
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+function updateNavigation() {
+  header.classList.toggle('scrolled', scrollY > 12);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const threshold = header.offsetHeight + innerHeight * .25;
+  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+  if (atEnd) {
+    // On tall screens the final two anchors can share the same scroll position.
+    const target = links.findIndex(link => link.hash === location.hash);
+    current = target >= 0 && sections[target].getBoundingClientRect().top >= header.offsetHeight - 1
+      ? target : links.length - 1;
+  }
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
 
+const projects = document.querySelector('.projects');
+const filters = document.querySelector('.filters');
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (!selected) return;
+  for (const button of filters.children) button.setAttribute('aria-pressed', String(button === selected));
+  const filter = selected.dataset.filter;
+  let count = 0;
+  for (const project of projects.children) {
+    project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
+    if (!project.hidden) count++;
+  }
+  document.querySelector('#results').textContent = `Showing ${count} project${count === 1 ? '' : 's'}`;
+  updateNavigation();
+});
 
-const upcomingCards = document.querySelectorAll('.upcoming-card');
-if (window.framerMotion) {
-  upcomingCards.forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    requestAnimationFrame(() => {
-      window.framerMotion.animate(card, { opacity: 1, y: 0 }, { duration: 0.5, delay: index * 0.12, ease: 'easeOut' });
-    });
-  });
-} else {
-  upcomingCards.forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(26px)';
-    setTimeout(() => {
-      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-      card.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
-    }, index * 120);
-  });
-}
+const dialog = document.querySelector('dialog');
+const content = document.querySelector('#project-content');
+projects.addEventListener('click', event => {
+  const trigger = event.target.closest('button');
+  if (!trigger) return;
+  const project = trigger.closest('article');
+  const image = project.querySelector('img').cloneNode();
+  image.loading = 'eager';
+  const body = project.querySelector('.project-body').cloneNode(true);
+  body.querySelector('h3').id = 'project-title';
+  body.querySelector('.detail').hidden = false;
+  body.querySelector('button').remove();
+  content.replaceChildren(image, body);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
 
-
-const projectMedia = document.querySelectorAll('.project-screenshot');
-projectMedia.forEach(img => {
-  const wrapper = img.parentElement;
-  if (img.complete) {
-    wrapper.classList.add('is-loaded');
+const resumeButton = document.querySelector('[data-resume]');
+const resumeToast = document.querySelector('#resume-toast');
+let resumeTimer;
+resumeButton.addEventListener('click', () => {
+  // Set data-resume in index.html to the PDF path once the file is back.
+  const path = resumeButton.dataset.resume.trim();
+  if (path) {
+    const link = document.createElement('a');
+    link.href = path;
+    link.download = '';
+    link.click();
     return;
   }
-
-  img.addEventListener('load', () => wrapper.classList.add('is-loaded'));
-  img.addEventListener('error', () => wrapper.classList.add('is-loaded'));
+  clearTimeout(resumeTimer);
+  resumeToast.textContent = 'Resume will be available soon.';
+  resumeTimer = setTimeout(() => { resumeToast.textContent = ''; }, 3000);
 });
 
-document.querySelectorAll('.project-read-more').forEach(button => {
-  const description = button.previousElementSibling;
-  if (!description) return;
-
-  button.addEventListener('click', () => {
-    const expanded = description.classList.toggle('expanded');
-    button.textContent = expanded ? 'Read Less' : 'Read More';
-    button.setAttribute('aria-expanded', String(expanded));
-  });
+const email = document.querySelector('#contact a[href^="mailto:"]');
+const copyStatus = document.querySelector('#copy-status');
+let statusTimer;
+const copyButton = document.querySelector('#copy');
+const copyLabel = copyButton.querySelector('span');
+copyButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(email.textContent.trim());
+    copyStatus.textContent = '';
+    copyButton.classList.add('copied');
+    copyLabel.textContent = 'Copied!';
+  } catch {
+    copyButton.classList.remove('copied');
+    copyLabel.textContent = 'Copy email';
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = 'Email selected. Use your device’s Copy command.';
+  }
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => {
+    copyStatus.textContent = '';
+    copyButton.classList.remove('copied');
+    copyLabel.textContent = 'Copy email';
+  }, copyStatus.textContent ? 4500 : 2000);
 });
+document.querySelector('#year').textContent = new Date().getFullYear();
 
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-filterBtns.forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    filterBtns.forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.getAttribute('data-filter');
-    projectCards.forEach(card=>{
-      const cats = card.getAttribute('data-cat').split(' ');
-      const show = f === 'all' || cats.includes(f);
-      gsap.to(card, { opacity: show ? 1 : 0, scale: show ? 1 : 0.95, duration: 0.35, onStart: ()=>{ if(show) card.style.display='block'; }, onComplete: ()=>{ if(!show) card.style.display='none'; } });
-    });
-  });
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click', function(e){
-    const id = this.getAttribute('href');
-    if(id.length>1){
-      e.preventDefault();
-      document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      observer.unobserve(entry.target);
     }
   });
-});
-
-const contactForm = document.getElementById('contact-form');
-const contactSubmit = document.getElementById('contact-submit');
-const formStatus = document.getElementById('form-status');
-
-function setFormStatus(message, isError = false) {
-  if (!formStatus) return;
-  formStatus.textContent = message;
-  formStatus.classList.remove('hidden');
-  formStatus.classList.remove('text-red-400', 'text-green-400');
-  formStatus.classList.add(isError ? 'text-red-400' : 'text-green-400');
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 }
-
-function resetSubmitButton() {
-  if (!contactSubmit) return;
-  contactSubmit.disabled = false;
-  contactSubmit.textContent = 'Send Message';
-}
-
-if (contactForm) {
-  contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    if (!contactSubmit) return;
-
-    const formData = new FormData(contactForm);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const subject = String(formData.get('subject') || '').trim();
-    const message = String(formData.get('message') || '').trim();
-
-    if (!name || !email || !subject || !message) {
-      setFormStatus('Please fill in all fields.', true);
-      return;
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      setFormStatus('Please enter a valid email address.', true);
-      return;
-    }
-
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY || !window.emailjs) {
-      console.error('EmailJS configuration is missing or the EmailJS script did not load.', {
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        EMAILJS_PUBLIC_KEY
-      });
-      setFormStatus('Something went wrong. Please try again or contact me directly by email.', true);
-      return;
-    }
-
-    
-    contactSubmit.disabled = true;
-    contactSubmit.textContent = 'Sending...';
-    formStatus.classList.add('hidden');
-
-    console.log("Sending Email", {
-      service: EMAILJS_SERVICE_ID,
-      template: EMAILJS_TEMPLATE_ID,
-      payload: {
-        from_name: name,
-        from_email: email,
-        subject,
-        message
-      }
-    });
-
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: name,
-          from_email: email,
-          subject: subject,
-          message: message,
-          reply_to: email
-        }
-      );
-
-      setFormStatus("Message sent successfully! I'll get back to you soon.");
-      contactForm.reset();
-      resetSubmitButton();
-    } catch (error) {
-      console.error("EmailJS Error:", error);
-      console.error("Status:", error.status);
-      console.error("Text:", error.text);
-      console.error("Full Error:", JSON.stringify(error));
-      setFormStatus('Something went wrong. Please try again or contact me directly by email.', true);
-      resetSubmitButton();
-    }
-  });
-}
-
