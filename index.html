@@ -1,656 +1,364 @@
- <!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tufail Ahmed—Full Stack Developer</title>
- <link rel="icon" type="image/png" href="image.png">
-<meta name="description" content="Tufail Ahmed — Frontend Developer, Full Stack Developer and Electronics & Communication Engineer. I build beautiful, fast and scalable web applications while exploring AI, IoT and modern web technologies." />
-
-
-<meta property="og:title" content="Tufail Ahmed — Frontend & Full Stack Developer" />
-<meta property="og:description" content="I build beautiful, fast and scalable web applications while exploring AI, IoT and modern web technologies." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Tufail Ahmed — Frontend & Full Stack Developer" />
-<meta name="twitter:description" content="I build beautiful, fast and scalable web applications while exploring AI, IoT and modern web technologies." />
-
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Tufail Ahmed",
-  "jobTitle": "Frontend Developer",
-  "description": "Frontend Developer, Full Stack Developer, Electronics & Communication Engineer",
-  "sameAs": []
-}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  (function () {
-    const saved = localStorage.getItem('portfolio-theme') || 'system';
-    const theme = ['light', 'dark', 'system'].includes(saved) ? saved : 'system';
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const shouldUseDark = theme === 'dark' || (theme === 'system' && prefersDark);
-    document.documentElement.classList.toggle('dark', shouldUseDark);
-    document.documentElement.dataset.theme = theme;
-  })();
-
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          bg: '#090B14',
-          bg2: '#111827',
-          card: '#161B22',
-          orange: '#FF8C1A',
-          orangeHover: '#FFA733',
-          txt: '#F8FAFC',
-          txt2: '#9CA3AF',
-          bord: 'rgba(255,255,255,0.08)'
-        },
-        fontFamily: {
-          heading: ['Poppins', 'sans-serif'],
-          body: ['Inter', 'sans-serif']
-        },
-        borderRadius: { xl2: '20px' }
-      }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tufail Ahmed | Full-Stack Developer &amp; ECE Student</title>
+  <meta name="description" content="Explore Tufail Ahmed’s full-stack web applications, IoT prototypes and AI4Everyone Buildathon award. ECE student at Haldia Institute of Technology, graduating in 2027.">
+  <link rel="canonical" href="https://tufailahmed.online/">
+  <link rel="icon" type="image/png" href="image.png">
+  <meta property="og:title" content="Tufail Ahmed | Full-Stack Developer">
+  <meta property="og:description" content="Web applications, embedded systems and the projects I’ve built at Haldia Institute of Technology.">
+  <meta property="og:url" content="https://tufailahmed.online/">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://tufailahmed.online/assets/tufail-960.webp">
+  <meta property="og:image:alt" content="Tufail Ahmed">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tufail Ahmed",
+      "url": "https://tufailahmed.online/",
+      "jobTitle": "Full-Stack Developer",
+      "sameAs": ["https://github.com/Tufail2004", "https://www.linkedin.com/in/tufail-ahmed-019a382a1/"]
     }
-  }
-</script>
+  </script>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.3.19/dist/framer-motion.umd.js"></script>
-
-<link rel="stylesheet" href="styles.css">
+  <script>
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const themeKey = 'portfolio-theme';
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && systemDark.matches));
+    }
+    let preference;
+    try { preference = localStorage.getItem(themeKey); } catch { /* Storage may be disabled. */ }
+    applyTheme(['light', 'dark'].includes(preference) ? preference : 'system');
+  </script>
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="font-body">
-
-
-<div id="loader">
-  <div class="font-heading text-2xl font-extrabold text-gradient">Tufail<span class="text-txt">.dev</span></div>
-  <div class="load-bar"><div class="load-bar-fill" id="load-fill"></div></div>
-  <p class="text-txt2 text-xs tracking-widest">COMPILING PORTFOLIO...</p>
-</div>
-
-<div class="grid-bg"></div>
-<div class="blob blob-anim" style="width:520px;height:520px; top:-120px; left:-120px;"></div>
-<div class="blob blob-anim" style="width:460px;height:460px; top:40%; right:-160px; animation-delay:3s;"></div>
-<div class="blob blob-anim" style="width:400px;height:400px; bottom:-100px; left:30%; animation-delay:6s;"></div>
-
-
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-14 flex items-center justify-between py-4 sm:py-5">
-    <a href="#home" class="font-heading text-lg sm:text-xl font-extrabold tracking-tight">Tufail<span class="text-orange">.</span></a>
-    <div class="hidden md:flex items-center gap-8 text-sm">
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#achievements" class="nav-link">Achievements</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-    <!-- <a href="Resume_Tufail%20Ahmed.pdf" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-glow font-heading text-sm font-semibold">
-      Resume
-    </a> -->
-
-    <div class="relative flex items-center gap-2">
-      <button id="theme-toggle-btn" type="button" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full glass text-txt focus:outline-none focus-visible:ring-2 focus-visible:ring-orange/80" aria-label="Open theme selector" aria-haspopup="true" aria-expanded="false">
-        <svg id="theme-toggle-icon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
-          <path d="M12 3v2.5M12 18.5V21M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M3 12h2.5M18.5 12H21M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
-          <circle cx="12" cy="12" r="4.1"></circle>
-        </svg>
-      </button>
-
-      <div id="theme-menu" class="hidden absolute right-0 top-14 z-60 w-44 rounded-2xl glass p-2 shadow-2xl">
-        <button type="button" class="theme-option w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-left transition-colors" data-theme-option="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-          <span>Light</span>
-        </button>
-        <button type="button" class="theme-option w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-left transition-colors" data-theme-option="dark" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path d="M20 15.5A7.5 7.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"></path></svg>
-          <span>Dark</span>
-        </button>
-        <button type="button" class="theme-option w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-left transition-colors" data-theme-option="system" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>
-          <span>System</span>
-        </button>
-      </div>
-    </div>
-
-    <button id="mobile-toggle" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-txt hover:bg-white/5 transition-colors" aria-label="Toggle menu">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden glass mx-4 rounded-2xl px-5 py-5 flex flex-col gap-3 text-sm">
-    <a href="#home" class="nav-link">Home</a>
-    <a href="#about" class="nav-link">About</a>
-    <a href="#skills" class="nav-link">Skills</a>
-    <a href="#projects" class="nav-link">Projects</a>
-    <a href="#achievements" class="nav-link">Achievements</a>
-    <a href="#experience" class="nav-link">Experience</a>
-    <a href="#contact" class="nav-link">Contact</a>
-    <div class="border-t border-white/10 pt-3 mt-1">
-      <p class="text-[10px] uppercase tracking-[0.18em] text-txt2 mb-2">Theme</p>
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" class="theme-option flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors" data-theme-option="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-          Light
-        </button>
-        <button type="button" class="theme-option flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors" data-theme-option="dark" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true"><path d="M20 15.5A7.5 7.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"></path></svg>
-          Dark
-        </button>
-        <button type="button" class="theme-option flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors" data-theme-option="system" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>
-          Auto
-        </button>
-      </div>
-    </div>
-    <!-- <a href="002 Tufaillll Resume.pdf" class="btn-glow text-center px-5 py-3 rounded-full font-heading font-semibold">Resume</a> -->
-  </div>
-</nav>
-
-
-<section id="home" class="relative z-10 min-h-screen flex items-center pt-20 sm:pt-24 pb-8 sm:pb-10">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-14 w-full">
-    <div class="hero-layout">
-      <div class="reveal hero-copy" data-anim="up">
-        <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3 sm:mb-4">HI, I'M</p>
-        <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.2rem] 2xl:text-[5.8rem] font-extrabold leading-[1.05] mb-5 sm:mb-6">
-          Tufail Ahmed
-        </h1>
-        <div class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-txt2 mb-5 sm:mb-6 h-8 sm:h-10">
-          <span id="typing"></span><span class="type-cursor">&nbsp;</span>
-        </div>
-        <p class="text-txt2 max-w-xl leading-relaxed mb-7 sm:mb-9 text-sm sm:text-[15px] md:text-base">
-          I build beautiful, fast and scalable web applications while exploring AI, IoT and modern web technologies.
-        </p>
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
-          <!-- <a href="Resume_Tufail%20Ahmed.pdf" class="btn-glow px-5 sm:px-7 py-3.5 rounded-full font-heading font-semibold text-sm inline-flex items-center justify-center gap-2">
-            Download Resume
-          </a> -->
-          <a href="#projects" class="btn-outline px-5 sm:px-7 py-3.5 rounded-full font-heading font-semibold text-sm inline-flex items-center justify-center gap-2">
-            View Projects
-          </a>
-        </div>
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-6 mt-10 sm:mt-12 text-txt2 text-xs sm:text-sm">
-          <div><span class="text-txt font-heading font-bold text-lg sm:text-xl">4+</span> Projects</div>
-          <div class="hidden sm:block w-px h-6 bg-bord"></div>
-          <div><span class="text-txt font-heading font-bold text-lg sm:text-xl">1</span> Hackathon Finalist</div>
-          <div class="hidden sm:block w-px h-6 bg-bord"></div>
-          <div><span class="text-txt font-heading font-bold text-lg sm:text-xl">B.Tech</span> ECE</div>
-        </div>
-      </div>
-
-      <figure class="hero-profile-figure reveal" data-anim="up" aria-label="Profile photo">
-        <img
-          src="profile.jpeg"
-          alt="Profile portrait"
-          class="hero-profile-image"
-        />
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="relative z-10 py-16 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">ABOUT</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">About Me</h2>
-    </div>
-
-    <div class="grid gap-6 md:grid-cols-5 md:gap-8 lg:gap-10">
-      <div class="md:col-span-3 reveal" data-anim="up">
-        <p class="text-base sm:text-lg md:text-xl text-txt leading-relaxed mb-5 sm:mb-6">
-         I'm Tufail Ahmed, a final-year Electronics and Communication Engineering (ECE) student at Haldia Institute of Technology. I'm passionate about software development and enjoy building responsive, user-friendly web applications. I have experience with HTML, CSS, JavaScript, React, Node.js, Express.js, and MongoDB, along with IoT and embedded systems.
-        </p>
-        <p class="text-txt2 leading-relaxed mb-5 sm:mb-6 text-sm sm:text-base">
-         I believe in continuous learning and enjoy solving real-world problems through technology. I'm currently strengthening my Data Structures & Algorithms skills while building projects that combine creativity with practical engineering.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-6 sm:mt-8">
-          <span class="skill-pill px-4 py-2 rounded-full text-sm">Hackathon Finalist</span>
-          <span class="skill-pill px-4 py-2 rounded-full text-sm">AI Enthusiast</span>
-          <span class="skill-pill px-4 py-2 rounded-full text-sm">IoT Explorer</span>
-          <span class="skill-pill px-4 py-2 rounded-full text-sm">Product Builder</span>
-        </div>
-      </div>
-
-      <div class="md:col-span-2 grid grid-cols-2 gap-4 reveal" data-anim="up">
-        <div class="panel p-6">
-          <p class="text-3xl mb-3">🎓</p>
-          <p class="font-heading font-bold text-sm mb-1">B.Tech ECE</p>
-          <p class="text-txt2 text-xs">Electronics & Communication Engineering</p>
-        </div>
-        <div class="panel p-6">
-          <p class="text-3xl mb-3">💻</p>
-          <p class="font-heading font-bold text-sm mb-1">Frontend Dev</p>
-          <p class="text-txt2 text-xs">React & modern UI</p>
-        </div>
-        <div class="panel p-6">
-          <p class="text-3xl mb-3">🚀</p>
-          <p class="font-heading font-bold text-sm mb-1">Full Stack</p>
-          <p class="text-txt2 text-xs">Currently leveling up</p>
-        </div>
-        <div class="panel p-6">
-          <p class="text-3xl mb-3">🏆</p>
-          <p class="font-heading font-bold text-sm mb-1">Hackathons</p>
-          <p class="text-txt2 text-xs">Finalist, Top 15 team</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills" class="relative z-10 py-16 sm:py-20 bg-bg2/40">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">SKILLS</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">What I work with</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-      <div class="panel p-7 reveal" data-anim="up">
-        <h3 class="font-heading font-bold text-lg mb-5 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange"></span>Frontend</h3>
-        <ul class="space-y-3 text-txt2 text-sm">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li>
-        </ul>
-      </div>
-      <div class="panel p-7 reveal" data-anim="up">
-        <h3 class="font-heading font-bold text-lg mb-5 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange"></span>Backend</h3>
-        <ul class="space-y-3 text-txt2 text-sm">
-          <li>Node.js</li><li>Express.js</li><li>MongoDB</li>
-        </ul>
-      </div>
-      <div class="panel p-7 reveal" data-anim="up">
-        <h3 class="font-heading font-bold text-lg mb-5 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange"></span>Languages</h3>
-        <ul class="space-y-3 text-txt2 text-sm">
-          <li>Java</li><li>JavaScript</li>
-        </ul>
-      </div>
-      <div class="panel p-7 reveal" data-anim="up">
-        <h3 class="font-heading font-bold text-lg mb-5 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange"></span>Tools</h3>
-        <ul class="space-y-3 text-txt2 text-sm">
-          <li>Git</li><li>GitHub</li><li>VS Code</li><li>Postman</li><li>Figma</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section id="projects" class="relative z-10 py-16 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-6" data-anim="up">
-      <div>
-        <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">PROJECTS</p>
-        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">Things I've built</h2>
-      </div>
-      <div class="flex flex-wrap gap-2" id="filters">
-        <button class="filter-btn active px-4 py-2 rounded-full text-xs font-heading font-semibold btn-outline" data-filter="all">All</button>
-        <button class="filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold btn-outline" data-filter="web">Web</button>
-        <button class="filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold btn-outline" data-filter="ai">AI</button>
-        <button class="filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold btn-outline" data-filter="iot">IoT</button>
-      </div>
-    </div>
-
-    <div id="project-grid" class="project-grid grid gap-5 md:gap-6">
-
-      <article class="project-card featured panel reveal" data-cat="ai web" data-anim="up">
-        <div class="project-media">
-          <img class="project-screenshot" src="https://static.prod-images.emergentagent.com/jobs/8233dccd-e10a-45ac-93c0-5e1ff12eeb81/images/a442b8b5c46dd5c0aba75a7f85fe0c41e8bcc4d39a1b435c00a324223d2b7479.png" alt="The Offline Co. app homepage preview" loading="lazy">
-        </div>
-        <div class="project-body">
-          <div class="project-header-row">
-            <h3 class="font-heading font-bold text-2xl mb-0">The Offline Co.</h3>
-          </div>
-          <p class="project-description">The Offline Co. is an AI-powered platform that helps people disconnect from digital overload through curated 48-hour phone-free experiences. Built as part of the AI Innovation Hackathon, the project promotes digital well-being, meaningful human connections, and immersive offline experiences.</p>
-          <button type="button" class="project-read-more" aria-expanded="false">Read More</button>
-
-          <div class="project-achievement">
-            <span class="project-award-badge">🏆 Most Practical Award</span>
-            <span class="project-award-sub">Top 15 Finalist – AI Innovation Arena Grand Finale</span>
-          </div>
-
-          <div class="project-tech-stack">
-            <span class="skill-pill">React</span>
-            <span class="skill-pill">Node.js</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">Tailwind CSS</span>
-            <span class="skill-pill">AI</span>
-          </div>
-
-          <div class="project-actions">
-            <a href="https://github.com/kycilius/the-offline-co." class="btn-outline">GitHub</a>
-            <a href="https://the-offline-co.vercel.app/" class="btn-glow">Live Demo</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />  <path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />  <path d="M12 19V5" /></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" />  <path d="M12 2v2" />  <path d="M17 20v2" />  <path d="M17 2v2" />  <path d="M2 12h2" />  <path d="M2 17h2" />  <path d="M2 7h2" />  <path d="M20 12h2" />  <path d="M20 17h2" />  <path d="M20 7h2" />  <path d="M7 20v2" />  <path d="M7 2v2" />  <rect x="4" y="4" width="16" height="16" rx="2" />  <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />  <path d="m7 10 5 5 5-5" /></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />  <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />  <path d="M22 10v6" />  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />  <rect width="4" height="12" x="2" y="9" />  <circle cx="4" cy="4" r="2" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" />  <path d="M4 12h16" />  <path d="M4 19h16" /></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" />  <line x1="8" x2="16" y1="21" y2="21" />  <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" />  <path d="M12 5v14" /></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" />  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />  <circle cx="12" cy="12" r="2" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" />  <path d="M12 2v2" />  <path d="M12 20v2" />  <path d="m4.93 4.93 1.41 1.41" />  <path d="m17.66 17.66 1.41 1.41" />  <path d="M2 12h2" />  <path d="M20 12h2" />  <path d="m6.34 17.66-1.41 1.41" />  <path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" />  <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" />  <path d="M18 9h1.5a1 1 0 0 0 0-5H18" />  <path d="M4 22h16" />  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />  <path d="M6 9H4.5a1 1 0 0 1 0-5H6" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />  <path d="m6 6 12 12" /></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar flex items-center justify-between">
+      <a href="#home" class="logo">Tufail<span>.</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="controls flex items-center">
+        <div class="relative">
+          <button class="icon-button" id="theme-toggle" aria-label="Change theme" aria-expanded="false" aria-controls="themes"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+          <div id="themes" role="group" aria-label="Theme" hidden>
+            <button data-theme="light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Light</button>
+            <button data-theme="dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button>
+            <button data-theme="system"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>System</button>
           </div>
         </div>
-      </article>
-
-      <article class="project-card panel reveal" data-cat="web" data-anim="up">
-        <div class="project-media">
-          <img class="project-screenshot" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Expense Tracker dashboard preview" loading="lazy">
-        </div>
-        <div class="project-body">
-          <h3 class="font-heading font-bold text-xl mb-2">Expense Tracker</h3>
-          <p class="project-description">A modern full-stack expense management application that helps users track income and expenses, monitor spending habits, and manage their personal finances with an intuitive dashboard.</p>
-          <button type="button" class="project-read-more" aria-expanded="false">Read More</button>
-          <div class="project-tech-stack">
-            <span class="skill-pill">Html</span>
-            <span class="skill-pill">CSS</span>
-            <span class="skill-pill">JavaScript</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/Tufail2004/Expense-Tracker" class="btn-outline">GitHub</a>
-            <a href="https://expense-tracker-tau-tawny.vercel.app/" class="btn-glow">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card panel reveal" data-cat="web" data-anim="up">
-        <div class="project-media">
-          <img class="project-screenshot" src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=1200&q=80" alt="Weather app preview" loading="lazy">
-        </div>
-        <div class="project-body">
-          <h3 class="font-heading font-bold text-xl mb-2">Weather App</h3>
-          <p class="project-description">A responsive weather application that provides real-time weather information for cities around the world using a weather API. The application offers an intuitive interface for searching locations and viewing current weather conditions instantly.</p>
-          <button type="button" class="project-read-more" aria-expanded="false">Read More</button>
-          <div class="project-tech-stack">
-            <span class="skill-pill">HTML</span>
-            <span class="skill-pill">CSS</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">API</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/Tufail2004/weather" class="btn-outline">GitHub</a>
-            <a href="https://weather-nine-mocha-15.vercel.app/" class="btn-glow">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card panel reveal" data-cat="iot" data-anim="up">
-        <div class="project-media">
-          <img class="project-screenshot" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Smart walking stick hardware preview" loading="lazy">
-        </div>
-        <div class="project-body">
-          <h3 class="font-heading font-bold text-xl mb-2">Smart Blind Walking Stick</h3>
-          <p class="project-description">A 6-member team project that helps visually impaired individuals navigate safely using an Arduino Nano and HC-SR04 ultrasonic sensor. I contributed to the Arduino programming, sensor integration, hardware assembly, and testing.</p>
-          <button type="button" class="project-read-more" aria-expanded="false">Read More</button>
-          <div class="project-tech-stack">
-            <span class="skill-pill">Arduino nano</span>
-            <span class="skill-pill">Ultrasonic Sensor</span>
-            <span class="skill-pill">c/c++</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://github.com/Tufail2004/Smart-Blind-Walking-Stick" class="btn-outline">GitHub</a>
-            <a href="D:\AHMED\video\WhatsApp Video 2026-07-31 at 12.00.02 AM.mp4" class="btn-glow">Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="upcoming-projects" class="relative z-10 py-16 sm:py-20">
-  <div class="absolute inset-0 pointer-events-none">
-    <div class="blob blob-anim" style="width:420px;height:420px; left:-120px; top:-40px; opacity:0.42;"></div>
-    <div class="blob blob-anim" style="width:360px;height:360px; right:-100px; top:20%; opacity:0.32; animation-delay:2s;"></div>
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-    <div class="reveal mb-6 sm:mb-8 text-center md:text-left" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">UPCOMING</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">Upcoming Projects</h2>
-      <p class="text-txt2 mt-4 max-w-2xl text-sm sm:text-base">Ideas I'm currently planning and building.</p>
-    </div>
-
-    <div class="upcoming-grid grid gap-4 md:gap-5 xl:gap-6 md:grid-cols-2 xl:grid-cols-3">
-      <article class="upcoming-card reveal panel" data-anim="up">
-        <div class="upcoming-ribbon">Coming Soon</div>
-        <div class="upcoming-illustration illustration-ai">
-          <span>🧠</span>
-        </div>
-        <div class="upcoming-body">
-          <div class="upcoming-meta">
-            <span class="status-badge in-progress">In Progress</span>
-            <span class="upcoming-due">Q4 2026</span>
-          </div>
-          <h3 class="font-heading font-bold text-2xl mb-3">AI Study Assistant</h3>
-          <p class="upcoming-description">An AI-powered study platform that summarizes notes, generates quizzes, explains difficult concepts, and helps students prepare for exams with personalized learning.</p>
-          <div class="upcoming-tech">
-            <span>React</span>
-            <span>Node.js</span>
-            <span>AI</span>
-            <span>Gemini API</span>
-          </div>
-          <button class="coming-soon-btn" disabled>Coming Soon</button>
-        </div>
-      </article>
-
-      <article class="upcoming-card reveal panel" data-anim="up">
-        <div class="upcoming-ribbon">Coming Soon</div>
-        <div class="upcoming-illustration illustration-iot">
-          <span>🌾</span>
-        </div>
-        <div class="upcoming-body">
-          <div class="upcoming-meta">
-            <span class="status-badge research">Research</span>
-            <span class="upcoming-due">Research Phase</span>
-          </div>
-          <h3 class="font-heading font-bold text-2xl mb-3">Smart Agriculture Monitoring System</h3>
-          <p class="upcoming-description">An IoT-based smart farming solution that monitors soil moisture, temperature, humidity, and weather conditions to improve crop productivity.</p>
-          <div class="upcoming-tech">
-            <span>ESP32</span>
-            <span>IoT</span>
-            <span>Sensors</span>
-            <span>Firebase</span>
-          </div>
-          <button class="coming-soon-btn" disabled>Coming Soon</button>
-        </div>
-      </article>
-
-      <article class="upcoming-card reveal panel" data-anim="up">
-        <div class="upcoming-ribbon">Coming Soon</div>
-        <div class="upcoming-illustration illustration-finance">
-          <span>💰</span>
-        </div>
-        <div class="upcoming-body">
-          <div class="upcoming-meta">
-            <span class="status-badge planning">Planning</span>
-            <span class="upcoming-due">Q1 2027</span>
-          </div>
-          <h3 class="font-heading font-bold text-2xl mb-3">Personal Finance Dashboard</h3>
-          <p class="upcoming-description">A modern finance management platform with expense tracking, analytics, budgeting, and AI-powered spending insights.</p>
-          <div class="upcoming-tech">
-            <span>React</span>
-            <span>Node.js</span>
-            <span>MongoDB</span>
-          </div>
-          <button class="coming-soon-btn" disabled>Coming Soon</button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="achievements" class="relative z-10 py-16 sm:py-20 bg-bg2/40">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">ACHIEVEMENTS</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">Milestones</h2>
-    </div>
-
-    <div class="relative pl-8 sm:pl-12">
-      <div class="timeline-line absolute left-2 sm:left-3 top-0 bottom-0 w-px"></div>
-
-      <div class="relative mb-12 reveal" data-anim="up">
-        <div class="timeline-dot absolute -left-[26px] sm:-left-[38px] top-1 w-3 h-3 rounded-full bg-orange"></div>
-        <div class="panel p-6">
-          <p class="text-2xl mb-1">🏆</p>
-          <h3 class="font-heading font-bold text-lg mb-1">AI4Everyone Hackathon Finalist</h3>
-          <p class="text-txt2 text-sm">Reached the finals among a large pool of competing teams.</p>
-        </div>
-      </div>
-
-      <div class="relative mb-12 reveal" data-anim="up">
-        <div class="timeline-dot absolute -left-[26px] sm:-left-[38px] top-1 w-3 h-3 rounded-full bg-orange"></div>
-        <div class="panel p-6">
-          <p class="text-2xl mb-1">🏆</p>
-          <h3 class="font-heading font-bold text-lg mb-1">Top 15 Team among 70+ Pods</h3>
-          <p class="text-txt2 text-sm">Ranked in the top 15 out of more than 70 competing pods.</p>
-        </div>
-      </div>
-
-      <div class="relative mb-12 reveal" data-anim="up">
-        <div class="timeline-dot absolute -left-[26px] sm:-left-[38px] top-1 w-3 h-3 rounded-full bg-orange"></div>
-        <div class="panel p-6">
-          <p class="text-2xl mb-1">🏆</p>
-          <h3 class="font-heading font-bold text-lg mb-1">Built The Offline Co.</h3>
-          <p class="text-txt2 text-sm">Designed and shipped an AI-powered documentation platform.</p>
-        </div>
-      </div>
-
-      <div class="relative reveal" data-anim="up">
-        <div class="timeline-dot absolute -left-[26px] sm:-left-[38px] top-1 w-3 h-3 rounded-full bg-orange"></div>
-        <div class="panel p-6">
-          <p class="text-2xl mb-1">🏆</p>
-          <h3 class="font-heading font-bold text-lg mb-1">Frontend Developer</h3>
-          <p class="text-txt2 text-sm">Actively building and shipping production-ready UI.</p>
-        </div>
+        <a class="button primary talk" href="#contact">Let's Talk <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <button class="icon-button" id="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="relative z-10 py-16 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">EXPERIENCE</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold">Where I've grown</h2>
-    </div>
+  <main id="main">
+    <section id="home" aria-labelledby="intro">
+      <div class="wrap hero grid items-center">
+        <div class="intro">
+          <p class="availability">Available for opportunities</p>
+          <h1 id="intro">Hi, I'm <span>Tufail Ahmed<span>.</span></span></h1>
+          <p class="role">Full-Stack Developer</p>
+          <p class="description">I'm a final-year ECE student at Haldia Institute of Technology, building <span>full-stack</span> web applications with JavaScript, Node.js and MongoDB. I also enjoy exploring IoT and embedded systems.</p>
+          <div class="actions flex flex-wrap">
+            <a class="button primary" href="#projects">View Projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <button type="button" class="button secondary" data-resume=""><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download Resume</button>
+          </div>
+          <div class="socials flex items-center"><a href="https://github.com/Tufail2004" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://www.linkedin.com/in/tufail-ahmed-019a382a1/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="mailto:ahmedtufail516@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+        </div>
+        <figure class="portrait">
+          <picture>
+            <source media="(max-width: 767px)" sizes="(max-width: 349px) 165px, (max-width: 418px) 47vw, 198px"
+                    srcset="assets/tufail-240.webp 240w, assets/tufail-480.webp 480w, assets/tufail-600.webp 600w">
+            <img src="assets/tufail-960.webp" srcset="assets/tufail-480.webp 480w, assets/tufail-960.webp 960w" sizes="(max-width: 1023px) 250px, 300px" width="960" height="1280" fetchpriority="high" alt="Tufail Ahmed">
+          </picture>
+        </figure>
+      </div>
+    </section>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
-      <div class="panel p-7 reveal" data-anim="up">
-        <p class="text-3xl mb-4">🖥️</p>
-        <h3 class="font-heading font-bold text-lg mb-2">Frontend Developer</h3>
-        <p class="text-txt2 text-sm">Building responsive, accessible interfaces with React and Tailwind CSS.</p>
-      </div>
-      <div class="panel p-7 reveal" data-anim="up">
-        <p class="text-3xl mb-4">🧩</p>
-        <h3 class="font-heading font-bold text-lg mb-2">Hackathon Projects</h3>
-        <p class="text-txt2 text-sm">Rapid prototyping and shipping ideas under pressure with cross-functional teams.</p>
-      </div>
-      <div class="panel p-7 reveal" data-anim="up">
-        <p class="text-3xl mb-4">🌱</p>
-        <h3 class="font-heading font-bold text-lg mb-2">Open Source Learning</h3>
-        <p class="text-txt2 text-sm">Reading real-world codebases and contributing to sharpen full-stack skills.</p>
-      </div>
-    </div>
-
-    <div class="reveal mb-5 sm:mb-7" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">EDUCATION</p>
-      <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold">Academic background</h2>
-    </div>
-    <div class="relative pl-8 sm:pl-12 reveal" data-anim="up">
-      <div class="timeline-line absolute left-2 sm:left-3 top-0 bottom-0 w-px"></div>
-      <div class="relative">
-        <div class="timeline-dot absolute -left-[26px] sm:-left-[38px] top-1 w-3 h-3 rounded-full bg-orange"></div>
-        <div class="panel p-6">
-          <h3 class="font-heading font-bold text-lg mb-1">B.Tech — Electronics & Communication Engineering</h3>
-          <p class="text-txt2 text-sm">Haldia Institute of Technology</p>
+    <section id="about">
+      <div class="wrap split grid reveal">
+        <div><p class="eyebrow">Background</p><h2>About Me<span>.</span></h2></div>
+        <div class="story">
+          <p>I'm Tufail Ahmed, a final-year Electronics and Communication Engineering (ECE) student at Haldia Institute of Technology, Haldia, and a Full-Stack Developer who enjoys turning ideas into practical applications.</p>
+          <p>I build responsive web interfaces using HTML, CSS, <strong>Tailwind CSS</strong> and <strong>JavaScript</strong>, and develop backend applications using <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>MongoDB</strong> and Mongoose. I also work with SQL, Java and C, and continuously improve my problem-solving skills through Data Structures and Algorithms.</p>
+          <p>Alongside software development, I have hands-on experience with <strong>Arduino</strong>, sensors and <strong>embedded systems</strong>, along with knowledge of VLSI and <strong>IoT</strong>. My engineering background allows me to explore both hardware and software and build projects that bring them together.</p>
+          <p>I'm currently looking for opportunities to apply my skills, work with experienced developers and grow as a software engineer.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-
-<section id="contact" class="relative z-10 py-16 sm:py-20 bg-bg2/40">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-    <div class="reveal mb-6 sm:mb-8 text-center" data-anim="up">
-      <p class="text-orange font-heading font-semibold tracking-widest text-xs sm:text-sm mb-3">CONTACT</p>
-      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">Let's build something</h2>
-      <p class="text-txt2 max-w-xl mx-auto text-sm sm:text-base">Have a project in mind or just want to say hi? My inbox is always open.</p>
-    </div>
-
-    <div class="grid gap-6 lg:grid-cols-5 lg:gap-10">
-      <form id="contact-form" class="lg:col-span-3 panel p-5 sm:p-8 reveal" data-anim="up" novalidate>
-        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+    <section id="skills">
+      <div class="wrap reveal">
+        <p class="eyebrow">Skills</p><h2>What I work with<span>.</span></h2>
+        <div class="skills grid md:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label class="text-xs text-txt2 mb-2 block">Name</label>
-            <input id="contact-name" name="name" type="text" placeholder="Your name" class="w-full rounded-xl px-4 py-3 text-sm" required />
+            <h3>Frontend</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/html5.svg" width="24" height="24" alt="">HTML5</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/css3.svg" width="24" height="24" alt="">CSS3</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/javascript.svg" width="24" height="24" alt="">JavaScript</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/react.svg" width="24" height="24" alt="">React</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/tailwindcss.svg" width="24" height="24" alt="">Tailwind CSS</li>
+            </ul>
           </div>
           <div>
-            <label class="text-xs text-txt2 mb-2 block">Email</label>
-            <input id="contact-email" name="email" type="email" placeholder="you@example.com" class="w-full rounded-xl px-4 py-3 text-sm" required />
+            <h3>Backend</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/nodejs.svg" width="24" height="24" alt="">Node.js</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/express.svg" width="24" height="24" alt="">Express.js</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Database</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/mongodb.svg" width="24" height="24" alt="">MongoDB</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/mongoose.svg" width="24" height="24" alt="">Mongoose</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Programming Languages</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/java.svg" width="24" height="24" alt="">Java</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/javascript.svg" width="24" height="24" alt="">JavaScript</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/c.svg" width="24" height="24" alt="">C</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Developer Tools</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/git.svg" width="24" height="24" alt="">Git</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/github.svg" width="24" height="24" alt="">GitHub</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/vscode.svg" width="24" height="24" alt="">VS Code</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/postman.svg" width="24" height="24" alt="">Postman</li>
+              <li><img loading="lazy" decoding="async" src="assets/icons/figma.svg" width="24" height="24" alt="">Figma</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Electronics and IoT</h3>
+            <ul class="flex flex-wrap">
+              <li><img loading="lazy" decoding="async" src="assets/icons/arduino.svg" width="24" height="24" alt="">Arduino Nano</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Ultrasonic sensors</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg>Embedded systems</li>
+            </ul>
           </div>
         </div>
-        <div class="mb-5">
-          <label class="text-xs text-txt2 mb-2 block">Subject</label>
-          <input id="contact-subject" name="subject" type="text" placeholder="What's this about?" class="w-full rounded-xl px-4 py-3 text-sm" required />
-        </div>
-        <div class="mb-6">
-          <label class="text-xs text-txt2 mb-2 block">Message</label>
-          <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your project..." class="w-full rounded-xl px-4 py-3 text-sm" required></textarea>
-        </div>
-        <div id="form-status" class="mb-4 hidden text-sm" aria-live="polite"></div>
-        <button id="contact-submit" type="submit" class="btn-glow px-7 py-3.5 rounded-full font-heading font-semibold text-sm w-full sm:w-auto">Send Message</button>
-      </form>
+      </div>
+    </section>
 
-      <div class="lg:col-span-2 space-y-4 reveal" data-anim="up">
-        <a href="ahmedtufail516@gmail.com" class="panel p-4 sm:p-5 flex items-center gap-4">
-          <span class="w-11 h-11 rounded-xl bg-orange/10 text-orange flex items-center justify-center text-lg">✉️</span>
-          <div><p class="text-xs text-txt2">Email</p><p class="font-heading font-semibold text-sm">@ahmedtufail516@gmail.com</p></div>
-        </a>
-        <a href="https://www.linkedin.com/in/tufail-ahmed-019a382a1/" class="panel p-5 flex items-center gap-4">
-          <span class="w-11 h-11 rounded-xl bg-orange/10 text-orange flex items-center justify-center text-lg">💼</span>
-          <div><p class="text-xs text-txt2">LinkedIn</p><p class="font-heading font-semibold text-sm">/in/tufailahmed</p></div>
-        </a>
-        <a href="https://github.com/Tufail2004" class="panel p-5 flex items-center gap-4">
-          <span class="w-11 h-11 rounded-xl bg-orange/10 text-orange flex items-center justify-center text-lg">🐙</span>
-          <div><p class="text-xs text-txt2">GitHub</p><p class="font-heading font-semibold text-sm">Tufail2004</p></div>
-        </a>
-        <a href="#" class="panel p-5 flex items-center gap-4">
-          <span class="w-11 h-11 rounded-xl bg-orange/10 text-orange flex items-center justify-center text-lg">𝕏</span>
-          <div><p class="text-xs text-txt2">X (Twitter)</p><p class="font-heading font-semibold text-sm">@ahmed</p></div>
-        </a>
-        <div class="panel p-5 flex items-center gap-4">
-          <span class="w-11 h-11 rounded-xl bg-orange/10 text-orange flex items-center justify-center text-lg">📍</span>
-          <div><p class="text-xs text-txt2">Location</p><p class="font-heading font-semibold text-sm">India</p></div>
+    <section id="projects">
+      <div class="wrap">
+        <div class="project-heading flex flex-wrap items-end justify-between gap-6">
+          <div><p class="eyebrow">Projects</p><h2>Selected work<span>.</span></h2></div>
+          <div class="filters flex flex-wrap" role="group" aria-label="Filter projects">
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="web" aria-pressed="false">Web</button>
+            <button data-filter="ai" aria-pressed="false">AI</button>
+            <button data-filter="iot" aria-pressed="false">IoT</button>
+          </div>
+          <p id="results" class="sr-only" role="status"></p>
+        </div>
+        <div class="projects grid md:grid-cols-2">
+          <article class="project library reveal" data-category="web">
+            <button class="preview" aria-label="View Library Management System details" aria-haspopup="dialog">
+              <img src="assets/projects/library.webp" alt="Library staff sign-in screen" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>Library Management System</h3>
+              <p>Manage book loans, study seats and member payments in one place.</p>
+              <p class="detail" hidden>Library staff can track individual copies, issue and return books, and check overdue loans. Separate workflows for librarians and administrators keep day-to-day circulation and financial reporting organized.</p>
+              <ul class="tags flex flex-wrap"><li>JavaScript</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for Library Management System">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/Library-Management-System" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://library-management-system-frontend-beta-bice.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project offline reveal" data-category="web ai">
+            <button class="preview" aria-label="View The Offline Co. details" aria-haspopup="dialog">
+              <img src="assets/projects/offline.webp" alt="The Offline Co. retreat landing page" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>The Offline Co.</h3>
+              <p>A digital well-being platform for discovering 48-hour phone-free retreats.</p>
+              <p class="detail" hidden>For the AI4Everyone Buildathon, our team explored how AI could help people find offline experiences. I built reusable frontend components and adapted the experience listings and application flow for phones, tablets and desktops.</p>
+              <ul class="tags flex flex-wrap"><li>React</li><li>Tailwind CSS</li><li>Node.js</li><li>AI</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for The Offline Co.">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/kycilius/the-offline-co." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://the-offline-co.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project quiz reveal" data-category="web">
+            <button class="preview" aria-label="View Arfuu Quiz details" aria-haspopup="dialog">
+              <img src="assets/projects/quiz.webp" alt="Quiz game start screen" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>Arfuu Quiz</h3>
+              <p>A timed quiz game with topic selection, personal scores and a leaderboard.</p>
+              <p class="detail" hidden>Players choose a topic and answer ten questions with thirty seconds per question. They can revisit their quiz history and see how their results compare with other players.</p>
+              <ul class="tags flex flex-wrap"><li>JavaScript</li><li>Express.js</li><li>MongoDB</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for Arfuu Quiz">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/Quiz-Game" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://quiz-game-amber-psi.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project github reveal" data-category="web">
+            <button class="preview" aria-label="View GitHub User Finder details" aria-haspopup="dialog">
+              <img src="assets/projects/github.webp" alt="Public GitHub profile and repository results" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>GitHub User Finder</h3>
+              <p>Look up a GitHub profile and explore its latest repositories in one search.</p>
+              <p class="detail" hidden>The app fetches public profile and repository data asynchronously from GitHub. It shows followers, stars, forks and recent updates, with feedback for invalid usernames and failed requests.</p>
+              <ul class="tags flex flex-wrap"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub API</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for GitHub User Finder">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/GitHub-User-Finder" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://tufail2004.github.io/GitHub-User-Finder/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project expense reveal" data-category="web">
+            <button class="preview" aria-label="View Expense Tracker details" aria-haspopup="dialog">
+              <img src="assets/projects/expense.webp" alt="Expense list with a running total" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>Expense Tracker</h3>
+              <p>A simple spending log that recalculates the total as expenses change.</p>
+              <p class="detail" hidden>Enter an expense name and amount to add it to the list. Each item can be removed individually, so correcting an entry updates the total without reloading the page.</p>
+              <ul class="tags flex flex-wrap"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for Expense Tracker">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/Expense-Tracker" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://expense-tracker-tau-tawny.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project weather reveal" data-category="web">
+            <button class="preview" aria-label="View Weather Application details" aria-haspopup="dialog">
+              <img src="assets/projects/weather.webp" alt="Current weather in Haldia" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>Weather Application</h3>
+              <p>Search by city for current conditions, visibility and wind speed.</p>
+              <p class="detail" hidden>The app uses WeatherAPI to fetch local conditions. Users can switch between Celsius and Fahrenheit and compare the air temperature with how it feels outside.</p>
+              <ul class="tags flex flex-wrap"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WeatherAPI</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for Weather Application">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/My-Weather-App" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a href="https://my-weather-app-snowy-six.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project stick reveal" data-category="iot">
+            <button class="preview" aria-label="View Smart Blind Walking Stick details" aria-haspopup="dialog">
+              <img src="assets/projects/stick.webp" alt="Walking stick diagram showing the buzzer, sensor and charging port" loading="lazy" decoding="async">
+            </button>
+            <div class="project-body">
+              <h3>Smart Blind Walking Stick</h3>
+              <p>An assistive walking stick that sounds a buzzer when it detects a nearby obstacle.</p>
+              <p class="detail" hidden>In a team of six, I programmed the Arduino Nano, connected an HC-SR04 ultrasonic sensor and helped assemble and test the prototype. A rechargeable battery with USB-C charging powers the device.</p>
+              <ul class="tags flex flex-wrap"><li>Arduino Nano</li><li>C++</li><li>HC-SR04</li></ul>
+              <div class="links flex items-center flex-wrap">
+                <button aria-haspopup="dialog" aria-label="Details for Smart Blind Walking Stick">Details <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <a href="https://github.com/Tufail2004/Smart-Blind-Walking-Stick" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
+
+    <section id="achievements">
+      <div class="wrap split grid reveal">
+        <div><p class="eyebrow">Achievements</p><h2>Milestones &amp; education<span>.</span></h2></div>
+        <ol class="timeline">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <p>AI4Everyone Buildathon</p>
+            <h3>Most Practical Innovation award</h3>
+            <p><strong>Top 15 Finalist</strong> among more than 70 teams. Our team built The Offline Co. to help people take a break from their screens through shared weekend retreats.</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+            <p>2023 – 2027</p>
+            <h3>B.Tech in Electronics and Communication Engineering</h3>
+            <p>Haldia Institute of Technology, West Bengal<br>Expected graduation in 2027</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap text-center reveal">
+        <p class="availability">Available for work</p>
+        <h2>Let's build something together<span>.</span></h2>
+        <p class="contact-description">I'm currently open to full-time opportunities, internships and exciting collaborations. Feel free to reach out.</p>
+        <div class="contact-actions flex flex-wrap items-center justify-center">
+          <a class="button primary" href="mailto:ahmedtufail516@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> ahmedtufail516@gmail.com</a>
+          <button id="copy" class="button secondary">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+            <span aria-live="polite">Copy email</span>
+          </button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <div class="socials flex items-center"><a href="https://github.com/Tufail2004" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/tufail-ahmed-019a382a1/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap flex flex-wrap items-center justify-between">
+      <p>© <span id="year"></span> Tufail Ahmed.</p>
+      <a href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
-  </div>
-</section>
+  </footer>
 
-
-<footer class="relative z-10 py-10 border-t" style="border-color:var(--bord);">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <p class="text-txt2 text-sm">Made with <span class="text-orange">❤️</span> by Tufail Ahmed</p>
-    <p class="text-txt2 text-xs">&copy; 2026 All rights reserved.</p>
-  </div>
-</footer>
-
-<button id="back-to-top" aria-label="Back to top">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF8C1A" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-</button>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="script.js"></script>
+  <div id="resume-toast" role="status"></div>
+  <dialog aria-labelledby="project-title">
+    <button class="icon-button" aria-label="Close project details" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="project-content"></div>
+  </dialog>
 </body>
 </html>
